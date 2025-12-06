@@ -1,0 +1,214 @@
+/* 기본 설정 및 변수 */
+:root {
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --text-color: #fff;
+    --card-radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+body {
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 동적 배경 (오버레이) */
+#bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    transition: background 0.5s ease;
+}
+
+/* 날씨별 배경 스타일 */
+.bg-default { background: linear-gradient(135deg, #667eea, #764ba2); }
+.bg-clear { background: linear-gradient(135deg, #56CCF2, #2F80ED); } /* 맑음 */
+.bg-clouds { background: linear-gradient(135deg, #757F9A, #D7DDE8); color: #333; } /* 흐림 */
+.bg-rain { background: linear-gradient(135deg, #203A43, #2C5364); } /* 비 */
+.bg-snow { background: linear-gradient(135deg, #E6DADA, #274046); color: #333; } /* 눈 */
+
+/* 컨테이너 및 글래스모피즘 */
+.container {
+    width: 90%;
+    max-width: 800px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    margin: 20px 0;
+}
+
+/* 헤더 & 검색 */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 10px;
+}
+
+.logo { font-size: 1.5rem; font-weight: 700; }
+
+.search-box {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    max-width: 400px;
+}
+
+input {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 25px;
+    border: none;
+    background: rgba(255,255,255,0.3);
+    color: inherit;
+    outline: none;
+}
+input::placeholder { color: rgba(255,255,255,0.7); }
+
+button {
+    padding: 0.8rem 1.2rem;
+    border-radius: 25px;
+    border: none;
+    background: rgba(255,255,255,0.4);
+    color: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+button:hover { background: rgba(255,255,255,0.6); }
+
+/* 메인 날씨 카드 */
+.current-weather {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.weather-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.temp-box h1 { font-size: 4rem; margin: 0.5rem 0; }
+#weather-icon { width: 100px; height: 100px; }
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    background: rgba(0,0,0,0.1);
+    padding: 1rem;
+    border-radius: var(--card-radius);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+/* 확장 기능 섹션 (모드 & 옷장) */
+.personal-suggestion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+article {
+    background: rgba(255,255,255,0.15);
+    padding: 1.5rem;
+    border-radius: var(--card-radius);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.card-header button { padding: 5px 10px; font-size: 0.8rem; }
+
+.mode-content h4, .wardrobe-content p { margin-top: 10px; font-weight: bold; }
+.clothes-icons { font-size: 1.5rem; margin-top: 10px; display: flex; gap: 10px; }
+
+/* 예보 카드 */
+.forecast-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    padding-bottom: 10px;
+}
+
+.forecast-card {
+    min-width: 100px;
+    background: rgba(255,255,255,0.15);
+    padding: 1rem;
+    border-radius: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 모달 */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal.hidden { display: none; }
+.modal-content {
+    background: #fff;
+    color: #333;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+}
+.checklist {
+    text-align: left;
+    margin: 1rem 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.checklist label { display: block; margin: 5px 0; cursor: pointer; }
+.close-modal { float: right; cursor: pointer; font-size: 1.5rem; }
+
+.hidden { display: none; }
+.message-box { text-align: center; font-size: 1.2rem; padding: 2rem; }
+
+/* 반응형 모바일 */
+@media (max-width: 600px) {
+    .personal-suggestion { grid-template-columns: 1fr; }
+    .details-grid { gap: 0.5rem; }
+    .temp-box h1 { font-size: 3rem; }
+}

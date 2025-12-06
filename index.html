@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Weather | 나만의 날씨</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 배경 오버레이 (날씨에 따라 변경됨) -->
+    <div id="bg-overlay" class="bg-default"></div>
+
+    <div class="container">
+        <!-- 헤더 & 검색 -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-cloud-sun"></i> Personal Weather
+            </div>
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="도시 이름 (예: Seoul, London)">
+                <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button id="geo-btn" title="내 위치 찾기"><i class="fa-solid fa-location-crosshairs"></i></button>
+            </div>
+            <div class="unit-toggle">
+                <button id="unit-btn">°C / °F</button>
+            </div>
+        </header>
+
+        <!-- 메인 컨텐츠 영역 -->
+        <main id="main-content" class="hidden">
+            <!-- 1. 현재 날씨 카드 -->
+            <section class="current-weather">
+                <div class="weather-header">
+                    <h2 id="city-name">Seoul</h2>
+                    <p id="current-date">2023. 12. 06</p>
+                </div>
+                <div class="weather-body">
+                    <div class="temp-box">
+                        <img id="weather-icon" src="" alt="Weather Icon">
+                        <h1 id="temperature">20°</h1>
+                        <p id="description">맑음</p>
+                    </div>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <i class="fa-solid fa-droplet"></i>
+                            <span id="humidity">40%</span>
+                            <span class="label">습도</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-wind"></i>
+                            <span id="wind-speed">3m/s</span>
+                            <span class="label">풍속</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-temperature-three-quarters"></i>
+                            <span id="feels-like">18°</span>
+                            <span class="label">체감</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 확장 기능: 하루 모드 & 옷 추천 -->
+            <section class="personal-suggestion">
+                <!-- 하루 모드 카드 -->
+                <article class="mode-card" id="mode-card">
+                    <h3><i class="fa-solid fa-wand-magic-sparkles"></i> 오늘의 모드</h3>
+                    <div class="mode-content">
+                        <h4 id="mode-title">산책하기 딱 좋은 날! 🏃</h4>
+                        <p id="mode-desc">바람도 적당하고 기온도 온화해요. 집에만 있기 아까운 날씨입니다.</p>
+                    </div>
+                </article>
+
+                <!-- 옷장 추천 카드 -->
+                <article class="wardrobe-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-shirt"></i> 내 옷장 추천</h3>
+                        <button id="edit-wardrobe-btn"><i class="fa-solid fa-gear"></i> 설정</button>
+                    </div>
+                    <div class="wardrobe-content">
+                        <p id="wardrobe-suggestion">로딩 중...</p>
+                        <div id="wardrobe-icons" class="clothes-icons"></div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 3. 5일 예보 -->
+            <section class="forecast-section">
+                <h3>5일간의 예보</h3>
+                <div class="forecast-container" id="forecast-container">
+                    <!-- JS로 동적 생성됨 -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 로딩/에러 메시지 -->
+        <div id="message-box" class="message-box">
+            도시를 검색하여 날씨를 확인하세요.
+        </div>
+    </div>
+
+    <!-- 옷장 설정 모달 -->
+    <div id="wardrobe-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>마이 옷장 아이템 선택</h2>
+            <p>실제 가지고 있는 옷을 체크해주세요.</p>
+            <div class="checklist" id="wardrobe-checklist">
+                <!-- JS로 생성 -->
+            </div>
+            <button id="save-wardrobe-btn">저장하기</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
